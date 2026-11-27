@@ -25,15 +25,22 @@ public class Database {
 
     /* ---------- connection ---------- */
     static Connection connect() throws SQLException {
+    String url = System.getenv("DB_URL");
+    String user = System.getenv("DB_USER");
+    String pass = System.getenv("DB_PASSWORD");
+    if (url == null) {
         Properties p = new Properties();
         try (Reader in = Files.newBufferedReader(Path.of("db.properties"))) {
             p.load(in);
         } catch (IOException e) {
             throw new SQLException("Cannot read db.properties: " + e.getMessage());
         }
-        return DriverManager.getConnection(p.getProperty("db.url"),
-            p.getProperty("db.user"), p.getProperty("db.password"));
+        url = p.getProperty("db.url");
+        user = p.getProperty("db.user");
+        pass = p.getProperty("db.password");
     }
+    return DriverManager.getConnection(url, user, pass);
+}
 
     /* Fills the ? marks safely. This prevents SQL injection. */
     private static PreparedStatement prepare(Connection c, String sql, Object... values) throws SQLException {

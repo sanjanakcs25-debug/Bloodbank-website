@@ -66,10 +66,11 @@ public class BloodBankServer {
             return;
         }
         // 127.0.0.1 = only this computer can open the site
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", PORT), 0);
+        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/", BloodBankServer::handle);
         server.start();
-        System.out.println("Blood Bank is running. Open http://localhost:" + PORT);
+        System.out.println("Blood Bank is running. Open http://localhost:" + port);
         System.out.println("Press Ctrl+C to stop.");
     }
 
