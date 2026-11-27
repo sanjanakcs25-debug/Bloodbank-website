@@ -1,0 +1,1 @@
+Put the MySQL Connector/J .jar file (mysql-connector-j-x.x.x.jar) in this folder.

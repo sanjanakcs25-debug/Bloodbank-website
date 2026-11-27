@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood Bank Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ============ LOGIN ============ -->
+<section id="login" class="login">
+  <div class="lwin">
+    <div class="lleft">
+      <svg class="bigdrop" viewBox="0 0 360 210" aria-hidden="true">
+        <path d="M0 120h110l14-46 20 92 18-70 12 24h20" fill="none" stroke="#d6162b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M250 120h30l12-30 16 60 14-40 8 10h30" fill="none" stroke="#d6162b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M180 8c30 38 46 62 46 90a46 46 0 0 1-92 0c0-28 16-52 46-90z" fill="#d6162b"/>
+        <path d="M158 86c0 14 6 26 16 32" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <h1>Blood Bank<span>Management System</span></h1>
+      <p class="chip">Donate blood. Save lives.</p>
+      <svg class="hand" viewBox="0 0 200 110" aria-hidden="true">
+        <path d="M100 6c18 22 28 36 28 50a28 28 0 0 1-56 0c0-14 10-28 28-50z" fill="#d6162b"/>
+        <path d="M6 96c30-6 52-14 70-24 14-8 40-8 54-2 8 4 4 12-6 12H84c18 4 40 2 60-8l36-20c10-4 18 6 8 14-24 22-60 40-98 40-30 0-52-4-84-12z" fill="#f6c9b0"/>
+      </svg>
+    </div>
+
+    <form class="lright" id="loginForm" autocomplete="off" novalidate>
+      <svg viewBox="0 0 64 56" width="64" aria-hidden="true"><path d="M32 54C8 36 2 25 2 17a13 13 0 0 1 26-4l4 6 4-6a13 13 0 0 1 26 4c0 8-6 19-30 37z" fill="#d6162b"/><path d="M12 28h12l4-9 6 16 4-7h14" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+      <h2>Welcome back</h2>
+      <p class="tag">Donate blood. Save lives.</p>
+
+      <label>Email address
+        <input id="l_email" type="email" placeholder="Enter your email address" autocomplete="username">
+      </label>
+      <label>Phone number (password)
+        <span class="pw">
+          <input id="l_phone" type="password" inputmode="numeric" maxlength="10" placeholder="Enter your phone number" autocomplete="current-password">
+          <button type="button" id="l_eye" aria-label="Show or hide phone number">Show</button>
+        </span>
+      </label>
+      <p class="lerr" id="l_err" role="alert"></p>
+      <button class="btn red big" type="submit">Log in</button>
+      <button class="btn big" type="button" id="l_clear">Clear</button>
+      <p class="demo">Demo login: <b>admin@bloodbank.com</b> / <b>9876543210</b></p>
+      <p class="quote">A drop of blood can make a difference.</p>
+    </form>
+  </div>
+</section>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M24 43C8 31 4 22 4 15a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 7-4 16-20 28z" fill="#d6162b"/><path d="M24 14c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z" fill="#fff"/></svg>
+      <div><strong>Blood Bank</strong><span>Management System</span></div>
+    </div>
+    <nav id="nav">
+      <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</button>
+      <button data-page="donors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg>Donor Registration</button>
+      <button data-page="availability"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Blood Availability</button>
+      <button data-page="requests"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 12h6M9 16h6"/></svg>Blood Requests</button>
+      <button data-page="records"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Donation Records</button>
+    </nav>
+    <div class="bottom"><button class="reset" id="resetBtn">Reset demo data</button>
+      <button class="logout" id="logoutBtn"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button></div>
+  </aside>
+
+  <main>
+    <!-- ============ DASHBOARD ============ -->
+    <section id="dashboard" class="page active">
+      <header class="hero">
+        <div>
+          <h1>Welcome to the Blood Bank Management System</h1>
+          <p class="tag">Donate blood. Save lives.</p>
+        </div>
+        <svg class="pulse" viewBox="0 0 220 90" aria-hidden="true"><path d="M0 50h50l10-30 14 60 12-45 8 15h30" fill="none" stroke="#d6162b" stroke-width="3" stroke-linejoin="round"/><path d="M170 8c14 18 22 28 22 40a22 22 0 0 1-44 0c0-12 8-22 22-40z" fill="#d6162b"/></svg>
+      </header>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="tiles">
+        <button class="tile" data-go="donors"><b>Donor Registration</b><span>Register new donors</span></button>
+        <button class="tile" data-go="availability"><b>Blood Availability</b><span>Check blood stock</span></button>
+        <button class="tile" data-go="requests"><b>Blood Requests</b><span>Manage requests</span></button>
+        <button class="tile" data-go="records"><b>Donation Records</b><span>View donation history</span></button>
+      </div>
+
+      <div class="two">
+        <div class="card">
+          <h2>Stock at a glance</h2>
+          <div id="stockBars"></div>
+        </div>
+        <div class="card">
+          <h2>Latest requests</h2>
+          <div id="latestReq"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DONOR REGISTRATION ============ -->
+    <section id="donors" class="page">
+      <h1 class="ph">Donor Registration</h1>
+      <div class="card">
+        <form id="donorForm" class="grid" autocomplete="off">
+          <label>Donor ID<input id="d_id" readonly></label>
+          <label>Full name<input id="d_name" required placeholder="e.g. Sanjana Mahale"></label>
+          <label>Age<input id="d_age" type="number" min="1" max="99" required placeholder="18 to 65"></label>
+          <label>Gender
+            <span class="radios"><label><input type="radio" name="d_gender" value="Male" checked> Male</label>
+            <label><input type="radio" name="d_gender" value="Female"> Female</label>
+            <label><input type="radio" name="d_gender" value="Other"> Other</label></span>
+          </label>
+          <label>Phone<input id="d_phone" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number"></label>
+          <label>Address<input id="d_addr" required placeholder="Area / city"></label>
+          <label>Blood group<select id="d_group"></select></label>
+          <label>Last donated on<input id="d_last" type="date"></label>
+        </form>
+        <p class="hint">Donors must be 18 to 65 years old. Allow at least 90 days between donations.</p>
+        <div class="btns">
+          <button class="btn red" id="d_add">Add donor</button>
+          <button class="btn" id="d_upd">Update</button>
+          <button class="btn" id="d_del">Delete</button>
+          <button class="btn" id="d_clr">Clear</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="bar"><h2>Registered donors</h2><input class="search" id="d_search" placeholder="Search name, ID or group"></div>
+        <div class="tw"><table id="donorTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ============ BLOOD AVAILABILITY ============ -->
+    <section id="availability" class="page">
+      <h1 class="ph">Blood Availability</h1>
+      <div class="two wide">
+        <div class="card">
+          <div class="bar"><h2>Units by blood group</h2>
+            <div class="inline"><select id="a_filter"></select><button class="btn red" id="a_btn">Search</button></div>
+          </div>
+          <div class="tw"><table id="stockTable"></table></div>
+        </div>
+        <div class="side">
+          <div class="card total"><span>Total units</span><b id="a_total">0</b><small id="a_sub"></small></div>
+          <div class="card">
+            <h2>Who can receive from whom</h2>
+            <div class="tw"><table class="mini" id="compat"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BLOOD REQUESTS ============ -->
+    <section id="requests" class="page">
+      <h1 class="ph">Blood Requests</h1>
+      <div class="card">
+        <form id="reqForm" class="grid" autocomplete="off">
+          <label>Request ID<input id="r_id" readonly></label>
+          <label>Patient name<input id="r_patient" required></label>
+          <label>Hospital name<input id="r_hosp" required></label>
+          <label>Blood group required<select id="r_group"></select></label>
+          <label>Units required<input id="r_units" type="number" min="1" max="10" value="1" required></label>
+          <label>Contact number<input id="r_contact" inputmode="numeric" maxlength="10" required></label>
+          <label>Urgency<select id="r_urg"><option>Normal</option><option>Urgent</option><option>Emergency</option></select></label>
+          <label>Request status<input id="r_status" value="Pending" readonly></label>
+        </form>
+        <div class="btns">
+          <button class="btn red" id="r_submit">Submit request</button>
+          <button class="btn" id="r_clr">Clear</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="bar"><h2>All requests</h2>
+          <select id="r_filter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option></select>
+        </div>
+        <div class="tw"><table id="reqTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ============ DONATION RECORDS ============ -->
+    <section id="records" class="page">
+      <h1 class="ph">Donation Records</h1>
+      <div class="card">
+        <h2>Record a new donation</h2>
+        <div class="grid">
+          <label>Donor<select id="n_donor"></select></label>
+          <label>Date<input id="n_date" type="date"></label>
+          <label>Units donated<input id="n_units" type="number" min="1" max="2" value="1"></label>
+        </div>
+        <div class="btns"><button class="btn red" id="n_add">Save donation</button></div>
+      </div>
+      <div class="card">
+        <div class="bar"><h2>Donation history</h2>
+          <div class="inline"><input class="search" id="n_search" placeholder="Search donor ID or name"><button class="btn" id="n_csv">Download CSV</button></div>
+        </div>
+        <div class="tw"><table id="recTable"></table></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
